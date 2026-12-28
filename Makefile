@@ -17,12 +17,17 @@ KERNEL_C_OBJECTS := $(patsubst %.c,$(BUILD_DIR)%.o,$(KERNEL_C_SOURCES))
 KERNEL_S_OBJECTS := $(patsubst %.s,$(BUILD_DIR)%.o,$(KERNEL_S_SOURCES))
 KERNEL_OBJECTS := $(KERNEL_C_OBJECTS) $(KERNEL_S_OBJECTS)
 
-# Kernel linker script
-KERNEL_LINKER_SCRIPT := arch/x86_64/linker.ld
-
 # Include directories
 INCLUDE_DIRS := $(shell find . -type d -name include)
 INCLUDE_FLAGS := $(addprefix -I,$(INCLUDE_DIRS))
+
+# Flags
+C_WARNINGS := -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wmissing-prototypes
+C_FLAGS := -m64 -ffreestanding -nostdlib -fno-pie -fno-stack-protector -mno-red-zone $(C_WARNINGS) $(INCLUDE_FLAGS)
+S_FLAGS := -m64
+
+# Kernel linker script
+KERNEL_LINKER_SCRIPT := arch/x86_64/linker.ld
 
 # # Bootloader source files and object file targets
 # BOOTLOADER_C_SOURCES := $(shell find $(BOOTLOADER_DIR) -type f -name '*.c')
@@ -41,12 +46,12 @@ all: $(KERNEL_ELF_TARGET) $(BOOTLOADER_EFI_TARGET)
 # Compile C to object files
 $(BUILD_DIR)%.o: %.c
 	mkdir -p $(dir $@)
-	gcc $(FLAGS) -c $< -o $@
+	gcc $(C_FLAGS) -c $< -o $@
 
 # Compile assembly to object files
 $(BUILD_DIR)%.o: %.s
 	mkdir -p $(dir $@)
-	gcc $(FLAGS) -c $< -o $@
+	gcc $(S_FLAGS) -c $< -o $@
 
 # Link .o to iris.elf
 $(KERNEL_ELF_TARGET): $(KERNEL_OBJECTS)
