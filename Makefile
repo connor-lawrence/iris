@@ -56,9 +56,11 @@ $(BUILD_DIR)%.o: %.s
 # Link .o to iris.elf
 $(KERNEL_ELF_TARGET): $(KERNEL_OBJECTS)
 	mkdir -p $(dir $@)
-	ld -T$(KERNEL_LINKER_SCRIPT) -o $@ $^
+	gcc -nostdlib -o $@ -T$(KERNEL_LINKER_SCRIPT) $^
 
 # ==============================================================
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+# TODO: remove arch/x86_64/boot/entry.s
