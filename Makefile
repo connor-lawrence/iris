@@ -29,9 +29,13 @@ S_FLAGS := -m64
 # Kernel linker script
 KERNEL_LINKER_SCRIPT := arch/x86_64/linker.ld
 
-# # Bootloader source files and object file targets
+# Bootloader source files and object file targets
 # BOOTLOADER_C_SOURCES := $(shell find $(BOOTLOADER_DIR) -type f -name '*.c')
 # BOOTLOADER_C_OBJECTS := $(patsubst %.c,$(BUILD_DIR)%.o,$(BOOTLOADER_C_SOURCES))
+
+# Maybe...? TODO CHECK
+# Bootloader linker script
+# BOOTLOADER_LINKER_SCRIPT := arch/x86_64/linker.ld
 
 # Targets
 KERNEL_ELF_TARGET := $(BUILD_DIR)iris.elf
@@ -61,6 +65,4 @@ $(KERNEL_ELF_TARGET): $(KERNEL_OBJECTS)
 # ==============================================================
 
 clean:
-	rm -rf $(BUILD_DIR)
-
-# TODO: remove arch/x86_64/boot/entry.s
+	rm -rf $
