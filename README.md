@@ -1,6 +1,5 @@
 ## To Do
-- Rewrite linker (read copilot conversation)
-- Finish Makefile
+- Add QEMU to Makefile
 - CRAP and Cub
 
 ## Future Ideas
